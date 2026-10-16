@@ -42,7 +42,7 @@ export default function Footer() {
 
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Products
+              Productos
             </h4>
             <ul className="mt-4 space-y-2.5">
               {productLinks.map((link) => (
@@ -64,23 +64,23 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 text-xs text-slate-500 sm:flex-row">
           <span>
-            © {new Date().getFullYear()} {brand.name}. All rights reserved.
+            © {new Date().getFullYear()} {brand.name}. Todos los derechos reservados.
           </span>
           <div className="flex gap-6">
-            <a href="#contact" className="hover:text-slate-300">
-              Contact
+            <a href="/#contact" className="hover:text-slate-300">
+              Contacto
             </a>
-            <a href="#" className="hover:text-slate-300">
-              Privacy
+            <a href="/" className="hover:text-slate-300">
+              Privacidad
             </a>
-            <a href="#" className="hover:text-slate-300">
-              Terms
+            <a href="/" className="hover:text-slate-300">
+              Términos
             </a>
           </div>
         </div>
         <div className="mt-4 border-t border-white/5 pt-5">
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Languages</span>
+            <span>Idiomas</span>
             <div className="flex items-center gap-1">
               <span className="rounded-md bg-white/10 px-2 py-1 font-semibold text-white">
                 EN

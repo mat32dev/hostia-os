@@ -100,6 +100,17 @@ export default function BlogPostPage({ params }: Props) {
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-400">{post.description}</p>
 
+          {post.cover && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={post.cover}
+              alt={post.title}
+              width={1200}
+              height={630}
+              className="mt-8 w-full rounded-2xl border border-white/10"
+            />
+          )}
+
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-white/5 py-4 text-xs text-slate-500">
             <span>{new Date(post.date).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
             <span>·</span>
@@ -128,6 +139,11 @@ export default function BlogPostPage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
+                )}
+                {section.code && (
+                  <pre className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-slate-950 p-4 text-xs leading-relaxed text-emerald-300">
+                    <code>{section.code.join('\n')}</code>
+                  </pre>
                 )}
                 {section.table && (
                   <div className="mt-5 overflow-x-auto rounded-xl border border-white/10">

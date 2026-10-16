@@ -41,6 +41,22 @@ class TenantCreate(BaseModel):
     timezone: str = "Europe/Madrid"
     currency: str = "EUR"
     language: str = "es"
+    tax_rate: float = 21.0
+    prices_include_vat: bool = False
+    points_of_sale: int = 1
+
+
+class TenantUpdate(BaseModel):
+    name: Optional[str] = None
+    phone: Optional[str] = None
+    email: Optional[str] = None
+    address: Optional[str] = None
+    timezone: Optional[str] = None
+    currency: Optional[str] = None
+    language: Optional[str] = None
+    tax_rate: Optional[float] = None
+    prices_include_vat: Optional[bool] = None
+    points_of_sale: Optional[int] = None
 
 
 class TenantResponse(BaseModel):
@@ -50,6 +66,11 @@ class TenantResponse(BaseModel):
     phone: str
     email: str
     is_active: bool
+    tax_rate: float = 21.0
+    prices_include_vat: bool = False
+    points_of_sale: int = 1
+    currency: str = "EUR"
+    language: str = "es"
 
     class Config:
         from_attributes = True
@@ -84,11 +105,13 @@ class TableResponse(BaseModel):
 class CategoryCreate(BaseModel):
     name: str
     sort_order: int = 0
+    tax_rate: Optional[float] = None
 
 
 class CategoryUpdate(BaseModel):
     name: Optional[str] = None
     sort_order: Optional[int] = None
+    tax_rate: Optional[float] = None
     is_active: Optional[bool] = None
 
 
@@ -96,6 +119,7 @@ class CategoryResponse(BaseModel):
     id: int
     name: str
     sort_order: int
+    tax_rate: Optional[float] = None
     is_active: bool
 
     class Config:
@@ -108,6 +132,7 @@ class MenuItemCreate(BaseModel):
     description: Optional[str] = None
     price: float
     cost: float = 0.0
+    tax_rate: Optional[float] = None
     allergens: Optional[str] = None
     is_vegetarian: bool = False
     is_vegan: bool = False
@@ -119,6 +144,7 @@ class MenuItemUpdate(BaseModel):
     name: Optional[str] = None
     description: Optional[str] = None
     price: Optional[float] = None
+    tax_rate: Optional[float] = None
     is_available: Optional[bool] = None
 
 
@@ -128,6 +154,7 @@ class MenuItemResponse(BaseModel):
     description: Optional[str]
     price: float
     cost: float
+    tax_rate: Optional[float] = None
     allergens: Optional[str]
     is_available: bool
     is_vegetarian: bool
@@ -162,6 +189,7 @@ class OrderItemResponse(BaseModel):
     quantity: int
     unit_price: float
     total_price: float
+    tax_rate: Optional[float] = None
     notes: Optional[str]
 
     class Config:

@@ -1,12 +1,24 @@
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from contextlib import asynccontextmanager
+import re
+import unicodedata
 
 from . import models, schemas, crud
 from .database import engine, get_db
-from .auth import get_current_user, create_access_token
+from .auth import get_current_user, create_access_token, verify_password
 from .integrations import ChatBridge, GuardBridge
+
+
+def slugify(name: str) -> str:
+    """Convierte un nombre de negocio en un slug seguro y único."""
+    text = unicodedata.normalize("NFD", name)
+    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9]+", "-", text)
+    return text.strip("-").replace("--", "-")[:40] or "negocio"
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -38,8 +50,13 @@ app.add_middleware(
 # ─── Auth ───
 @app.post("/v1/auth/login", response_model=schemas.Token)
 def login(email: str, password: str, db: Session = Depends(get_db)):
+    # Allow login with email or with the business phone number.
     user = crud.get_user_by_email(db, email)
-    if not user or not crud.verify_password(password, user.hashed_password):
+    if not user:
+        tenant = crud.get_tenant_by_phone(db, email)
+        if tenant:
+            user = crud.get_user_by_tenant(db, tenant.id)
+    if not user or not verify_password(password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password"
@@ -57,6 +74,87 @@ def register(user: schemas.UserCreate, tenant_slug: str, db: Session = Depends(g
     if db_user:
         raise HTTPException(status_code=400, detail="Email already registered")
     return crud.create_user(db, user, tenant.id)
+
+
+class RegisterBusinessRequest(BaseModel):
+    business_name: str
+    phone: str = ""
+    email: str
+    password: str
+    full_name: str
+
+
+@app.post("/v1/auth/register-business", response_model=schemas.Token)
+def register_business(data: RegisterBusinessRequest, db: Session = Depends(get_db)):
+    """Create a tenant and its admin user in one step, then return a token."""
+    slug = slugify(data.business_name)
+    tenant = crud.get_tenant_by_slug(db, slug)
+    if not tenant:
+        tenant = crud.create_tenant(db, schemas.TenantCreate(
+            name=data.business_name,
+            slug=slug,
+            phone=data.phone or "",
+            email=data.email,
+        ))
+    db_user = crud.get_user_by_email(db, data.email)
+    if db_user:
+        raise HTTPException(status_code=400, detail="Email already registered")
+    crud.create_user(db, schemas.UserCreate(
+        email=data.email,
+        password=data.password,
+        full_name=data.full_name,
+        role="admin",
+    ), tenant.id)
+    access_token = create_access_token(data={"sub": data.email})
+    return {"access_token": access_token, "token_type": "bearer"}
+
+
+# ─── Tenant ───
+@app.get("/v1/tenants/by-phone/{phone}", response_model=schemas.TenantResponse)
+def get_tenant_by_phone(phone: str, db: Session = Depends(get_db)):
+    tenant = (
+        db.query(models.Tenant)
+        .filter(models.Tenant.phone == phone)
+        .first()
+    )
+    if not tenant:
+        raise HTTPException(status_code=404, detail="Tenant not found")
+    return tenant
+
+
+@app.get("/v1/tenants/{tenant_id}", response_model=schemas.TenantResponse)
+def get_tenant(tenant_id: int, db: Session = Depends(get_db)):
+    tenant = db.query(models.Tenant).filter(models.Tenant.id == tenant_id).first()
+    if not tenant:
+        raise HTTPException(status_code=404, detail="Tenant not found")
+    return tenant
+
+
+@app.put("/v1/tenants/{tenant_id}", response_model=schemas.TenantResponse)
+def update_tenant(
+    tenant_id: int,
+    data: schemas.TenantUpdate,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    tenant = db.query(models.Tenant).filter(models.Tenant.id == tenant_id).first()
+    if not tenant:
+        raise HTTPException(status_code=404, detail="Tenant not found")
+    if tenant.id != current_user.tenant_id:
+        raise HTTPException(status_code=403, detail="Not allowed to edit this tenant")
+    for field, value in data.model_dump(exclude_unset=True).items():
+        setattr(tenant, field, value)
+    db.commit()
+    db.refresh(tenant)
+    return tenant
+
+
+@app.get("/v1/tenant/me", response_model=schemas.TenantResponse)
+def get_my_tenant(
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    return db.query(models.Tenant).filter(models.Tenant.id == current_user.tenant_id).first()
 
 
 # ─── Tables ───

@@ -3,13 +3,21 @@
 import { useState } from 'react';
 import { Sidebar } from '@/components/Sidebar';
 import { Header } from '@/components/Header';
+import { AuthScreen } from '@/components/AuthScreen';
+import { getToken } from '@/lib/auth';
 
 /**
- * Client-side application shell: fixed sidebar (desktop), slide-in drawer
- * (mobile/tablet) and the top header. Owns the mobile navigation state.
+ * Client-side application shell. If there is no session token we render the
+ * welcome / login / register screen instead of the dashboard so first-time
+ * visitors never hit an unauthenticated error wall.
  */
 export function Shell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [token] = useState(() => getToken());
+
+  if (!token) {
+    return <AuthScreen />;
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">

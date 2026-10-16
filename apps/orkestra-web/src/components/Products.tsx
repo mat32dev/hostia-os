@@ -7,14 +7,15 @@ export default function Products() {
     <section id="products" className="py-20 sm:py-28">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="eyebrow">Our open-source products</div>
+          <div className="eyebrow">Nuestros productos open source</div>
           <h2 className="section-title">
-            We ship our own software too
+            También lanzamos nuestro propio software
           </h2>
           <p className="section-subtitle mx-auto">
-            HosT.ia OS is our open-source hospitality stack — POS, security and
-            an AI waiter. The same agent platform that powers our client work,
-            released as products you can run yourself.
+            HosT.ia OS es nuestro stack de hostelería open source — TPV,
+            seguridad y un camarero de IA. La misma plataforma de agentes que
+            impulsa el trabajo con nuestros clientes, publicada como productos que
+            puedes ejecutar tú mismo.
           </p>
         </div>
 

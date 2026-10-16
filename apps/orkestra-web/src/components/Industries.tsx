@@ -6,13 +6,13 @@ export default function Industries() {
     <section id="industries" className="relative py-20 sm:py-28">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="eyebrow">Industries</div>
+          <div className="eyebrow">Sectores</div>
           <h2 className="section-title">
-            Proven in the verticals where it matters
+            Probado en los sectores donde importa
           </h2>
           <p className="section-subtitle mx-auto">
-            We adapt our agents to the language, workflows and regulations of
-            your industry — not the other way around.
+            Adaptamos nuestros agentes al idioma, los flujos de trabajo y la
+            normativa de tu sector — no al revés.
           </p>
         </div>
 

@@ -14,3 +14,7 @@ android/local.properties
 playstore-credentials.json
 *.tsbuildinfo
 *.DS_Store
+__pycache__/
+*.bak-*
+*.bak-en
+hostio-workspace/

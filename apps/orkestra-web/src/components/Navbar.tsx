@@ -10,14 +10,14 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-surface-950/80 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between">
-        <a href="#" className="flex items-center gap-2.5">
+        <a href="/" className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 font-display text-sm font-bold text-white">
             H
           </div>
           <span className="font-display text-lg font-semibold text-white">
             {brand.name}
             <span className="ml-1.5 hidden rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400 sm:inline">
-              AI Agency
+              IA Agency
             </span>
           </span>
         </a>
@@ -35,8 +35,8 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:block">
-          <a href="#contact" className="btn-primary">
-            Book a strategy call
+          <a href="/#contact" className="btn-primary">
+            Agenda tu llamada
           </a>
         </div>
 
@@ -63,11 +63,11 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/#contact"
               onClick={() => setOpen(false)}
               className="btn-primary mt-2"
             >
-              Book a strategy call
+              Agenda tu llamada
             </a>
           </div>
         </div>

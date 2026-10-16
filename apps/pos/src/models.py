@@ -58,6 +58,9 @@ class Tenant(Base):
     timezone = Column(String, default="Europe/Madrid")
     currency = Column(String, default="EUR")
     language = Column(String, default="es")
+    tax_rate = Column(Float, default=21.0)        # IVA por defecto del negocio
+    prices_include_vat = Column(Boolean, default=False)  # si el precio del artículo ya incluye IVA
+    points_of_sale = Column(Integer, default=1)   # nº de puntos de venta / terminales
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
@@ -89,6 +92,7 @@ class MenuCategory(Base):
     tenant_id = Column(Integer, ForeignKey("tenants.id"))
     name = Column(String)
     sort_order = Column(Integer, default=0)
+    tax_rate = Column(Float, nullable=True)  # IVA específico de la categoría (null = usa tenant)
     is_active = Column(Boolean, default=True)
 
     items = relationship("MenuItem", back_populates="category")
@@ -104,6 +108,7 @@ class MenuItem(Base):
     description = Column(Text)
     price = Column(Float)
     cost = Column(Float, default=0.0)
+    tax_rate = Column(Float, nullable=True)  # IVA del artículo (null = usará categoría o tenant)
     allergens = Column(String)  # comma-separated
     is_available = Column(Boolean, default=True)
     is_vegetarian = Column(Boolean, default=False)
@@ -151,6 +156,7 @@ class OrderItem(Base):
     quantity = Column(Integer, default=1)
     unit_price = Column(Float)
     total_price = Column(Float)
+    tax_rate = Column(Float, nullable=True)  # IVA aplicado a la línea
     notes = Column(Text)
     modifiers = Column(Text)  # JSON string
 

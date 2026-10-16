@@ -12,7 +12,7 @@ export default function Hero() {
         <div className="mx-auto max-w-4xl text-center">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 px-4 py-1.5 text-xs font-medium text-indigo-300 animate-fade-up">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            {hero.eyebrow} · Accepting new clients
+            {hero.eyebrow} · Aceptando nuevos clientes
           </div>
 
           <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
@@ -26,17 +26,17 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#contact" className="btn-primary text-base">
+            <a href="/#contact" className="btn-primary text-base">
               {hero.primaryCta}
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#services" className="btn-secondary text-base">
+            <a href="/#services" className="btn-secondary text-base">
               {hero.secondaryCta}
             </a>
           </div>
 
           <div className="mt-6 text-sm text-slate-500">
-            or message us directly on{' '}
+            o escríbenos directamente por{' '}
             <a
               href={brand.whatsappLink}
               className="font-medium text-emerald-400 hover:underline"

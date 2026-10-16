@@ -145,11 +145,14 @@ export const posApi = {
 const ALERT_STATUSES = ['open', 'investigating', 'resolved', 'false_positive'] as const;
 
 export const guardApi = {
-  getAlerts: (status: string = 'open') =>
-    request<GuardAlert[]>(
+  /** The Guard API wraps alert lists as { total, items }; tolerate a bare array too. */
+  async getAlerts(status: string = 'open'): Promise<GuardAlert[]> {
+    const raw = await request<GuardAlert[] | { total?: number; items?: GuardAlert[] }>(
       GUARD_BASE,
       `/v1/alerts?tenant_id=${TENANT_ID}&status=${encodeURIComponent(status)}`,
-    ),
+    );
+    return Array.isArray(raw) ? raw : (raw?.items ?? []);
+  },
   /** The Guard API filters by a single status; fetch and merge all for overview stats. */
   async getAllAlerts(): Promise<GuardAlert[]> {
     const batches = await Promise.all(ALERT_STATUSES.map((s) => guardApi.getAlerts(s)));

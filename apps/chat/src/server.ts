@@ -1,5 +1,7 @@
 import express from 'express';
 import axios from 'axios';
+import fs from 'fs';
+import path from 'path';
 import { createClient } from 'redis';
 
 const app = express();
@@ -27,6 +29,177 @@ interface Tenant {
   name: string;
   phone: string;
 }
+
+// ─── Conversation store ───
+interface ChatMessage {
+  id: number;
+  conversation_id: number;
+  direction: 'inbound' | 'outbound';
+  body: string;
+  intent?: string | null;
+  timestamp: string;
+}
+
+interface Conversation {
+  id: number;
+  tenant_id: number;
+  phone: string;
+  contact_name?: string | null;
+  status: string; // active, closed
+  last_message?: string | null;
+  last_message_at?: string | null;
+  unread_count: number;
+  messages?: ChatMessage[];
+}
+
+const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), 'data');
+const STORE_FILE = path.join(DATA_DIR, 'conversations.json');
+
+class ConversationStore {
+  private conversations = new Map<number, Conversation>();
+  private nextConvId = 1;
+  private nextMsgId = 1;
+
+  constructor() {
+    this.load();
+  }
+
+  private load() {
+    try {
+      if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+      if (!fs.existsSync(STORE_FILE)) return;
+      const raw = JSON.parse(fs.readFileSync(STORE_FILE, 'utf-8'));
+      const list = Array.isArray(raw) ? raw : raw.conversations ?? [];
+      for (const c of list) {
+        this.conversations.set(c.id, c);
+        this.nextConvId = Math.max(this.nextConvId, c.id + 1);
+        const last = c.messages?.[c.messages.length - 1];
+        if (last) this.nextMsgId = Math.max(this.nextMsgId, last.id + 1);
+      }
+    } catch (err) {
+      console.error('Conversation store load failed:', err);
+    }
+  }
+
+  private save() {
+    try {
+      if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+      const list = Array.from(this.conversations.values());
+      fs.writeFileSync(STORE_FILE, JSON.stringify({ conversations: list }, null, 2));
+    } catch (err) {
+      console.error('Conversation store save failed:', err);
+    }
+  }
+
+  private summary(c: Conversation): Conversation {
+    const { messages: _m, ...rest } = c;
+    return rest;
+  }
+
+  list(tenantId: number): Conversation[] {
+    const all = Array.from(this.conversations.values())
+      .filter((c) => c.tenant_id === tenantId)
+      .sort((a, b) => {
+        const at = a.last_message_at ? new Date(a.last_message_at).getTime() : 0;
+        const bt = b.last_message_at ? new Date(b.last_message_at).getTime() : 0;
+        return bt - at;
+      });
+    return all.map((c) => this.summary(c));
+  }
+
+  get(id: number): Conversation | null {
+    return this.conversations.get(id) ?? null;
+  }
+
+  markRead(id: number) {
+    const conv = this.conversations.get(id);
+    if (conv && conv.unread_count > 0) {
+      conv.unread_count = 0;
+      this.save();
+    }
+  }
+
+  private touch(conv: Conversation, msg: ChatMessage) {
+    conv.last_message = msg.body;
+    conv.last_message_at = msg.timestamp;
+    if (msg.direction === 'inbound') conv.unread_count += 1;
+  }
+
+  upsertMessage(input: {
+    tenantId: number;
+    phone: string;
+    contactName?: string | null;
+    direction: 'inbound' | 'outbound';
+    body: string;
+    intent?: string | null;
+  }): Conversation {
+    const normPhone = (input.phone || '').replace(/@.*$/, '').replace(/[^0-9]/g, '');
+    let conv = Array.from(this.conversations.values()).find(
+      (c) => c.tenant_id === input.tenantId && c.phone.replace(/[^0-9]/g, '') === normPhone,
+    );
+
+    if (!conv) {
+      conv = {
+        id: this.nextConvId++,
+        tenant_id: input.tenantId,
+        phone: normPhone,
+        contact_name: input.contactName ?? null,
+        status: 'active',
+        last_message: null,
+        last_message_at: null,
+        unread_count: 0,
+        messages: [],
+      };
+      this.conversations.set(conv.id, conv);
+    }
+
+    if (input.contactName) conv.contact_name = input.contactName;
+    if (input.direction === 'outbound') conv.unread_count = 0;
+
+    const msg: ChatMessage = {
+      id: this.nextMsgId++,
+      conversation_id: conv.id,
+      direction: input.direction,
+      body: input.body,
+      intent: input.intent ?? null,
+      timestamp: new Date().toISOString(),
+    };
+    if (!conv.messages) conv.messages = [];
+    conv.messages.push(msg);
+    this.touch(conv, msg);
+    this.save();
+    return conv;
+  }
+
+  ingestBridgeEvent(ev: any) {
+    if (ev.isGroup) return;
+    const chatId = ev.chatId || '';
+    if (!chatId || chatId.includes('status')) return;
+    const phone = chatId.replace(/@.*$/, '');
+    if (!phone) return;
+    this.upsertMessage({
+      tenantId: Number(ev.tenantId ?? 1),
+      phone,
+      contactName: ev.senderName || ev.chatName || null,
+      direction: ev.fromOwner ? 'outbound' : 'inbound',
+      body: ev.body || '[media]',
+    });
+  }
+}
+
+const store = new ConversationStore();
+
+// Poll the WhatsApp bridge message queue and fold new events into the store.
+const BRIDGE_URL = process.env.BRIDGE_URL || 'http://localhost:3000';
+setInterval(async () => {
+  try {
+    const res = await axios.get(`${BRIDGE_URL}/messages`, { timeout: 4000 });
+    const events = Array.isArray(res.data) ? res.data : [];
+    for (const ev of events) store.ingestBridgeEvent(ev);
+  } catch {
+    // Bridge unreachable — keep serving whatever is already in the store.
+  }
+}, Number(process.env.BRIDGE_POLL_MS || 5000)).unref();
 
 // ─── WhatsApp Client ───
 class WhatsAppClient {
@@ -201,6 +374,14 @@ app.post('/webhook/whatsapp', async (req, res) => {
     const tenant = await posClient.getTenantByPhone(from);
     const tenantId = tenant?.id || 1;
 
+    // Record the inbound message before replying.
+    store.upsertMessage({
+      tenantId,
+      phone: from,
+      direction: 'inbound',
+      body,
+    });
+
     // Classify intent
     const intent = await director.classifyIntent(body, tenantId);
 
@@ -223,6 +404,15 @@ app.post('/webhook/whatsapp', async (req, res) => {
     }
 
     await whatsapp.sendMessage(from, response);
+
+    // Record the outbound reply.
+    store.upsertMessage({
+      tenantId,
+      phone: from,
+      direction: 'outbound',
+      body: response,
+      intent: intent.type,
+    });
     res.sendStatus(200);
   } catch (error) {
     console.error('Webhook error:', error);
@@ -236,12 +426,29 @@ app.post('/v1/forward-alert', async (req, res) => {
   res.json({ sent: true });
 });
 
+// ─── Conversation API ───
+app.get('/v1/conversations', (req, res) => {
+  const tenantId = Number(req.query.tenant_id || 1);
+  res.json({ conversations: store.list(tenantId) });
+});
+
+app.get('/v1/conversations/:id', (req, res) => {
+  const conv = store.get(Number(req.params.id));
+  if (!conv) {
+    return res.status(404).json({ detail: 'Conversation not found' });
+  }
+  // A read resets unread count.
+  store.markRead(conv.id);
+  res.json(conv);
+});
+
 app.get('/health', (req, res) => {
   res.json({
     status: 'ok',
     service: 'chat',
     pos_url: POS_API_URL,
-    guard_url: GUARD_API_URL
+    guard_url: GUARD_API_URL,
+    conversations: store.list(1).length,
   });
 });
 

@@ -10,14 +10,14 @@ export default function Contact() {
 
       <div className="container relative">
         <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-8 text-center sm:p-12">
-          <div className="eyebrow">Get started</div>
+          <div className="eyebrow">Empieza hoy</div>
           <h2 className="section-title">
-            Ready to put AI to work for your business?
+            ¿Listo para poner la IA a trabajar en tu negocio?
           </h2>
           <p className="section-subtitle mx-auto">
-            Tell us about your operations. We\u2019ll map the highest-value
-            conversations to automate and send you a scoped proposal within 48
-            hours. No pressure, no obligation.
+            Cuéntanos cómo funcionan tus operaciones. Mapearemos las
+            conversaciones de mayor valor para automatizar y te enviaremos una
+            propuesta a medida en 48 horas. Sin presión, sin compromiso.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -38,13 +38,13 @@ export default function Contact() {
 
           <div className="mt-6 flex flex-col items-center justify-center gap-2 text-sm text-slate-400 sm:flex-row sm:gap-6">
             <span className="inline-flex items-center gap-1.5">
-              <Phone className="h-3.5 w-3.5 text-slate-500" /> Phone &amp; voice agents
+              <MessageCircle className="h-3.5 w-3.5 text-slate-500" /> Agentes de voz y teléfono
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ArrowRight className="h-3.5 w-3.5 text-slate-500" /> Free scoping call
+              <ArrowRight className="h-3.5 w-3.5 text-slate-500" /> Llamada de scoping gratuita
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ArrowRight className="h-3.5 w-3.5 text-slate-500" /> Response in &lt; 48h
+              <ArrowRight className="h-3.5 w-3.5 text-slate-500" /> Respuesta en &lt; 48h
             </span>
           </div>
         </div>

@@ -64,6 +64,42 @@ export async function login(email: string, password: string): Promise<void> {
   setToken(token.access_token);
 }
 
+/**
+ * Create a business (tenant) and an owner account in one step.
+ * Accepts an email or a phone number as the login identifier.
+ */
+export async function registerBusiness(data: {
+  businessName: string;
+  email: string;
+  password: string;
+  fullName: string;
+  phone?: string;
+}): Promise<void> {
+  const res = await fetch(`${POS_PROXY}/v1/auth/register-business`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      business_name: data.businessName,
+      email: data.email,
+      password: data.password,
+      full_name: data.fullName,
+      phone: data.phone ?? '',
+    }),
+  });
+  if (!res.ok) {
+    let detail = 'No pudimos crear el negocio. Inténtalo de nuevo.';
+    try {
+      const body = await res.json();
+      if (body?.detail) detail = typeof body.detail === 'string' ? body.detail : detail;
+    } catch {
+      // keep default message
+    }
+    throw new Error(detail);
+  }
+  const token: Token = await res.json();
+  setToken(token.access_token);
+}
+
 export function logout(): void {
   clearToken();
 }

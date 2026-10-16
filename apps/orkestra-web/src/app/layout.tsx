@@ -22,16 +22,16 @@ const jsonLd = {
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: '+34677659820',
-        contactType: 'sales',
-        areaServed: 'Worldwide',
-        availableLanguage: ['English', 'Spanish'],
+        contactType: 'ventas',
+        areaServed: 'España y LATAM',
+        availableLanguage: ['Spanish', 'English'],
       },
     },
     {
       '@type': 'WebSite',
       '@id': 'https://hostia.solutions/#website',
       url: 'https://hostia.solutions',
-      name: 'HosT.ia — Autonomous AI Agents for Business',
+      name: 'HosT.ia — Agentes de IA autónomos para tu negocio',
       publisher: { '@id': 'https://hostia.solutions/#organization' },
     },
     {
@@ -49,33 +49,32 @@ const jsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://hostia.solutions'),
   title: {
-    default: 'HosT.ia — Autonomous AI Agents for Business',
+    default: 'HosT.ia — Agentes de IA autónomos para tu negocio',
     template: '%s · HosT.ia',
   },
   description:
-    'HosT.ia is the first fully-autonomous AI services agency. Deploy AI sales, support, voice and WhatsApp agents that run your business operations 24/7 — in under 30 days.',
+    'HosT.ia es la primera agencia de servicios de IA totalmente autónomos. Despliega agentes de ventas, soporte, voz y WhatsApp que gestionan las operaciones de tu negocio 24/7 — en menos de 30 días.',
   keywords: [
-    'AI agents',
+    'agentes de IA',
     'WhatsApp Business API',
-    'voice AI agents',
-    'AI customer service',
-    'autonomous AI agency',
-    'AI automation for business',
-    'conversational AI',
+    'agentes de voz IA',
+    'atención al cliente con IA',
+    'agencia de IA autónoma',
+    'automatización con IA para negocio',
+    'IA conversacional',
   ],
   openGraph: {
     type: 'website',
-    locale: 'en_US',
+    locale: 'es_ES',
     siteName: 'HosT.ia',
-    title: 'HosT.ia — Autonomous AI Agents for Business',
+    title: 'HosT.ia — Agentes de IA autónomos para tu negocio',
     description:
-      'AI sales, support, voice and WhatsApp agents that run your business operations 24/7 — deployed in under 30 days.',
+      'Agentes de IA de ventas, soporte, voz y WhatsApp que gestionan las operaciones de tu negocio 24/7 — desplegados en menos de 30 días.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HosT.ia — Autonomous AI Agents for Business',
-    description:
-      'AI sales, support, voice and WhatsApp agents that run your business operations 24/7.',
+    title: 'HosT.ia — Agentes de IA autónomos para tu negocio',
+    description: 'Agentes de IA de ventas, soporte, voz y WhatsApp que gestionan tu negocio 24/7.',
   },
 };
 
@@ -83,7 +82,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${space.variable}`}>
+    <html lang="es" className={`${inter.variable} ${space.variable}`}>
       <body className="font-sans">
         <script
           async

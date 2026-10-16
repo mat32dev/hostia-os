@@ -7,14 +7,14 @@ export default function Services() {
     <section id="services" className="py-20 sm:py-28">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="eyebrow">What we build</div>
+          <div className="eyebrow">Qué construimos</div>
           <h2 className="section-title">
-            AI agents that carry real business workload
+            Agentes de IA que soportan carga de trabajo real de negocio
           </h2>
           <p className="section-subtitle mx-auto">
-            Every agent is designed around a business outcome, trained on your
-            data, and delivered with explicit escalation, privacy and rollback
-            policies.
+            Cada agente se diseña en torno a un resultado de negocio, se entrena
+            con tus datos y se entrega con políticas de escalado, privacidad y
+            rollback explícitas.
           </p>
         </div>
 

@@ -6,11 +6,11 @@ export default function Pricing() {
     <section id="pricing" className="py-20 sm:py-28">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="eyebrow">Pricing</div>
-          <h2 className="section-title">Transparent. No per-seat surprises.</h2>
+          <div className="eyebrow">Precios</div>
+          <h2 className="section-title">Transparente. Sin sorpresas por asiento.</h2>
           <p className="section-subtitle mx-auto">
-            Pick the engagement model that fits your stage. Start with a focused
-            implementation and scale into fully managed agents.
+            Elige el modelo de colaboración que se adapta a tu etapa. Empieza con
+            una implementación enfocada y escala a agentes totalmente gestionados.
           </p>
         </div>
 
@@ -26,7 +26,7 @@ export default function Pricing() {
             >
               {tier.highlight && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-                  Most common
+                  El más habitual
                 </div>
               )}
               <div className="text-sm font-medium uppercase tracking-wider text-slate-400">
@@ -50,19 +50,20 @@ export default function Pricing() {
                 ))}
               </ul>
               <a
-                href="#contact"
+                href="/#contact"
                 className={`mt-7 block text-center ${tier.highlight ? 'btn-primary w-full' : 'btn-secondary w-full'}`}
               >
-                Get a quote
+                Solicita presupuesto
               </a>
             </div>
           ))}
         </div>
 
         <p className="mt-8 text-center text-xs text-slate-500">
-          All figures in USD. Every project includes the 12-point quality
-          framework: escalation policy, error handling, privacy &amp; AI
-          disclosure, rollback plan, operator manual and live monitoring.
+          Todas las cifras en USD. Cada proyecto incluye el marco de calidad de 12
+          puntos: política de escalado, gestión de errores, transparencia de
+          privacidad e IA, plan de rollback, manual de operación y monitorización
+          en vivo.
         </p>
       </div>
     </section>

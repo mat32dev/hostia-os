@@ -9,11 +9,12 @@ export default function Results() {
 
       <div className="container relative">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="eyebrow">Results</div>
-          <h2 className="section-title">Real outcomes, measured weekly</h2>
+          <div className="eyebrow">Resultados</div>
+          <h2 className="section-title">Resultados reales, medidos cada semana</h2>
           <p className="section-subtitle mx-auto">
-            We don\u2019t report vanity metrics. Every engagement tracks the KPIs
-            that move your P&L — and we optimize against them every week.
+            No reportamos métricas vanidosas. Cada proyecto hace un seguimiento
+            de los KPIs que mueven tu cuenta de resultados — y optimizamos frente
+            a ellos cada semana.
           </p>
         </div>
 

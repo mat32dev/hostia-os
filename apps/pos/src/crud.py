@@ -38,6 +38,19 @@ def get_tenant_by_slug(db: Session, slug: str):
     return db.query(models.Tenant).filter(models.Tenant.slug == slug).first()
 
 
+def get_tenant_by_phone(db: Session, phone: str):
+    return db.query(models.Tenant).filter(models.Tenant.phone == phone).first()
+
+
+def get_user_by_tenant(db: Session, tenant_id: int):
+    return (
+        db.query(models.User)
+        .filter(models.User.tenant_id == tenant_id)
+        .order_by(models.User.id.asc())
+        .first()
+    )
+
+
 # ─── Menu Category ───
 def get_categories(db: Session, tenant_id: int):
     return db.query(models.MenuCategory).filter(
@@ -184,27 +197,50 @@ def generate_order_number(db: Session, tenant_id: int) -> str:
 
 def create_order(db: Session, order: schemas.OrderCreate, user_id: int, tenant_id: int):
     order_number = generate_order_number(db, tenant_id)
+    tenant = db.query(models.Tenant).filter(models.Tenant.id == tenant_id).first()
+    default_tax = tenant.tax_rate if tenant else 21.0
+    prices_include_vat = tenant.prices_include_vat if tenant else False
 
     # Calculate totals
     subtotal = 0.0
+    tax_total = 0.0
     items_data = []
     for item in order.items:
         menu_item = db.query(models.MenuItem).filter(models.MenuItem.id == item.menu_item_id).first()
         if not menu_item:
             continue
-        total_price = item.unit_price * item.quantity
-        subtotal += total_price
+        # IVA del artículo → categoría → tenant
+        tax_rate = menu_item.tax_rate
+        if tax_rate is None and menu_item.category_id:
+            cat = db.query(models.MenuCategory).filter(
+                models.MenuCategory.id == menu_item.category_id
+            ).first()
+            if cat:
+                tax_rate = cat.tax_rate
+        if tax_rate is None:
+            tax_rate = default_tax
+
+        line_total = item.unit_price * item.quantity
+        if prices_include_vat:
+            line_net = line_total / (1 + tax_rate / 100)
+            line_tax = line_total - line_net
+            subtotal += line_net
+        else:
+            line_tax = line_total * (tax_rate / 100)
+            subtotal += line_total
+        tax_total += line_tax
+
         items_data.append({
             "menu_item_id": item.menu_item_id,
             "quantity": item.quantity,
             "unit_price": item.unit_price,
-            "total_price": total_price,
+            "total_price": item.unit_price * item.quantity,
+            "tax_rate": tax_rate,
             "notes": item.notes,
             "modifiers": item.modifiers
         })
 
-    tax = subtotal * 0.10  # 10% IVA
-    total = subtotal + tax
+    total = subtotal + tax_total
 
     db_order = models.Order(
         order_number=order_number,
@@ -213,7 +249,7 @@ def create_order(db: Session, order: schemas.OrderCreate, user_id: int, tenant_i
         table_id=order.table_id,
         status=models.OrderStatus.PENDING,
         subtotal=subtotal,
-        tax=tax,
+        tax=tax_total,
         total=total,
         payment_method=order.payment_method,
         notes=order.notes,

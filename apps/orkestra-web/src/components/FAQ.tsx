@@ -12,7 +12,7 @@ export default function FAQ() {
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <div className="eyebrow">FAQ</div>
-          <h2 className="section-title">Questions, answered</h2>
+          <h2 className="section-title">Preguntas, respondidas</h2>
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl space-y-3">
