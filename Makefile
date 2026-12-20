@@ -1,4 +1,4 @@
-.PHONY: dev build up down logs clean test lint
+.PHONY: dev build up down logs clean test lint osbcam
 
 # Development
 dev: up
@@ -24,6 +24,9 @@ chat:
 
 hub:
 	docker compose up hub pos-api guard-api chat-api
+
+osbcam:
+	docker compose up osbcam
 
 # Testing
 test:

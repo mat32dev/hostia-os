@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f14">
+<title>OSB Cam — dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dash-body">
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <h1>OSB Cam</h1>
+      <div id="hubName" class="muted">connecting…</div>
+    </div>
+  </div>
+  <div id="topStats" class="topstats"></div>
+  <div class="topactions">
+    <button class="btn" id="scanBtn" type="button">Scan LAN</button>
+    <button class="btn" id="addBtn" type="button">Add camera</button>
+    <button class="btn btn-primary" id="settingsBtn" type="button">Settings</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="canvas-area">
+    <div id="empty" class="empty" hidden>
+      <h2>No cameras yet</h2>
+      <p>Point a broken-screen phone at this hub. Two ways to do it:</p>
+      <ol>
+        <li><strong>Zero-install node:</strong> open the hub's <code>/node</code> page on the phone
+          (via <code>adb reverse</code> or from a desktop browser) and it streams straight to the hub.</li>
+        <li><strong>Camera app:</strong> install IP Webcam (or any MJPEG app) on the phone, connect it to
+          the same Wi-Fi, then press <em>Scan LAN</em> — the hub finds it automatically.</li>
+      </ol>
+      <div class="empty-actions">
+        <button class="btn btn-primary" id="emptyScan" type="button">Scan my network</button>
+        <button class="btn" id="emptyHelp" type="button">Phone setup commands</button>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <aside class="sidebar">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Motion events</h2>
+        <button class="btn btn-ghost" id="clearEvents" type="button">Clear</button>
+      </div>
+      <div id="events" class="events">
+        <p class="muted small">No motion detected yet.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Hub</h2></div>
+      <dl id="hubInfo" class="kv"></dl>
+      <button class="btn btn-ghost full" id="helpBtn" type="button">Phone setup commands</button>
+    </section>
+  </aside>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<!-- Add camera ------------------------------------------------------------->
+<dialog id="addDialog" class="dialog">
+  <form method="dialog" class="dialog-form" id="addForm">
+    <h2>Add camera</h2>
+    <p class="muted small">Any MJPEG, snapshot or RTSP URL. IP Webcam exposes
+      <code>http://PHONE-IP:8080/video</code>.</p>
+    <label>Name
+      <input name="name" type="text" placeholder="Kitchen phone" autocomplete="off">
+    </label>
+    <label>URL
+      <input name="url" type="url" placeholder="http://192.168.0.50:8080/video" required autocomplete="off">
+    </label>
+    <div class="row">
+      <label>Type
+        <select name="kind">
+          <option value="auto">Auto detect</option>
+          <option value="mjpeg">MJPEG stream</option>
+          <option value="snapshot">Snapshot URL</option>
+          <option value="rtsp">RTSP (needs ffmpeg)</option>
+        </select>
+      </label>
+      <label>FPS
+        <input name="fps" type="number" min="1" max="30" value="10">
+      </label>
+    </div>
+    <p id="addError" class="form-error" hidden></p>
+    <div class="dialog-actions">
+      <button class="btn" value="cancel" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" value="add" type="submit">Add camera</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Camera settings -------------------------------------------------------->
+<dialog id="cameraDialog" class="dialog">
+  <form method="dialog" class="dialog-form" id="cameraForm">
+    <h2 id="cameraTitle">Camera</h2>
+    <label>Name
+      <input name="name" type="text" autocomplete="off">
+    </label>
+    <div class="row">
+      <label>Stream width
+        <input name="width" type="number" min="160" max="1920" step="16">
+      </label>
+      <label>FPS
+        <input name="fps" type="number" min="1" max="30">
+      </label>
+    </div>
+    <label>JPEG quality <span id="qualityValue" class="muted"></span>
+      <input name="quality" type="range" min="0.25" max="0.95" step="0.05">
+    </label>
+    <label class="check">
+      <input name="record" type="checkbox"> Record continuously (hourly .mjpg files)
+    </label>
+    <p class="muted small" id="cameraDetail"></p>
+    <div class="dialog-actions split">
+      <button class="btn btn-danger" id="deleteCamera" type="button">Delete camera</button>
+      <button class="btn" id="copyStream" type="button">Copy stream URL</button>
+      <span class="spacer"></span>
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Settings --------------------------------------------------------------->
+<dialog id="settingsDialog" class="dialog">
+  <form method="dialog" class="dialog-form" id="settingsForm">
+    <h2>Hub settings</h2>
+    <div class="row">
+      <label>Hub name
+        <input name="name" type="text" autocomplete="off">
+      </label>
+      <label>Keep recordings (days)
+        <input name="retention_days" type="number" min="0" max="365" step="1">
+      </label>
+    </div>
+    <div class="row">
+      <label class="check">
+        <input name="motion_enabled" type="checkbox"> Motion detection
+      </label>
+      <label class="check">
+        <input name="auto_record" type="checkbox"> Record every camera by default
+      </label>
+    </div>
+    <label class="check">
+      <input name="auto_record_events" type="checkbox"> Save a 30-second clip when motion is detected
+    </label>
+    <div class="row">
+      <label>Motion cooldown (s)
+        <input name="cooldown_s" type="number" min="2" max="3600">
+      </label>
+      <label>Motion sensitivity
+        <input name="min_score" type="number" min="0.005" max="0.5" step="0.005">
+      </label>
+    </div>
+    <label>Webhook URL <span class="muted small">(POSTed as JSON on motion)</span>
+      <input name="webhook" type="url" placeholder="http://homeassistant:8123/api/webhook/..." autocomplete="off">
+    </label>
+    <label>ntfy topic <span class="muted small">(push notification)</span>
+      <input name="ntfy_topic" type="text" placeholder="my-osbcam-alerts" autocomplete="off">
+    </label>
+    <p class="muted small">Access token is stored in <code>data/config.json</code> on the hub machine.</p>
+    <p id="settingsError" class="form-error" hidden></p>
+    <div class="dialog-actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="submit">Save settings</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Scan ------------------------------------------------------------------->
+<dialog id="scanDialog" class="dialog dialog-wide">
+  <div class="dialog-form">
+    <h2>Cameras on your network</h2>
+    <p class="muted small">Looking for MJPEG/snapshot servers on the local /24 (ports 8080, 8081,
+      8082, 4747, 5000, 8090). This can take a few seconds.</p>
+    <div id="scanStatus" class="muted small">Scanning…</div>
+    <div id="scanResults" class="scan-results"></div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="rescanBtn">Scan again</button>
+      <span class="spacer"></span>
+      <button class="btn btn-primary" type="button" data-close>Done</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Setup help ------------------------------------------------------------->
+<dialog id="helpDialog" class="dialog dialog-wide">
+  <div class="dialog-form">
+    <h2>Phone setup</h2>
+    <p class="muted small">Works with a cracked, dead or unresponsive screen: everything below is
+      done from the computer with <code>adb</code> (or wirelessly with <code>adb connect</code>).</p>
+    <h3>1 · Zero-install node (best quality)</h3>
+    <p class="muted small">Chrome only allows camera access on secure origins, so tunnel the hub to
+      the phone with <code>adb reverse</code>. USB or Wi-Fi ADB both work.</p>
+    <pre class="code" id="helpUsb"></pre>
+    <h3>2 · Wi-Fi URL</h3>
+    <p class="muted small">For a phone whose screen still accepts touches, or when the phone runs the
+      hub page from a trusted https origin.</p>
+    <pre class="code" id="helpWifi"></pre>
+    <h3>3 · Camera app mode (no computer needed after setup)</h3>
+    <ol class="muted small">
+      <li>Install <em>IP Webcam</em> (or any MJPEG camera app) and start its server.</li>
+      <li>Connect the phone to the same Wi-Fi as the hub.</li>
+      <li>Press <em>Scan LAN</em> here — the hub finds it and adds it in one click.</li>
+    </ol>
+    <p class="muted small">Blue LED? <code>adb shell dumpsys battery</code>; keep the phone on a charger
+      and disable battery optimisation for Chrome.</p>
+    <div class="dialog-actions">
+      <span class="spacer"></span>
+      <button class="btn btn-primary" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Focus view ------------------------------------------------------------->
+<dialog id="focusDialog" class="dialog dialog-focus">
+  <div class="focus-wrap">
+    <div class="focus-head">
+      <h2 id="focusTitle">Camera</h2>
+      <div class="focus-actions">
+        <button class="btn" id="focusSnapshot" type="button">Snapshot</button>
+        <button class="btn" id="focusRecord" type="button">Record</button>
+        <button class="btn btn-primary" type="button" data-close>Close</button>
+      </div>
+    </div>
+    <img id="focusImg" alt="">
+    <p id="focusMeta" class="muted small"></p>
+  </div>
+</dialog>
+
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

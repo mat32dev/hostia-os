@@ -7,13 +7,14 @@
 
 ## What is HosT.ia?
 
-HosT.ia is the first open-source, agentic hospitality operating system. Three products, one platform:
+HosT.ia is the first open-source, agentic hospitality operating system. Three products, one platform — plus **OSB Cam**, the open-source camera hub that turns old or broken-screen phones into cameras:
 
 - **🧾 Host.ia POS** — Free, open-source point-of-sale. Works offline. Runs on anything.
 - **💬 Host.ia Chat** — AI waiter on WhatsApp. Reservations, orders, FAQs. 24/7.
 - **🛡️ Host.ia Guard** — AI security analyst. Monitors cash transactions via video.
+- **📱 HosT.ia OSB Cam** — Camera hub for old or broken-screen phones. Turn any spare Android into a networked camera with recording, motion events and alerts.
 
-All three share a brain. All three are open-source. All three talk to each other.
+All of them are open-source and talk to each other. OSB Cam bridges recordings straight into Guard for analysis.
 
 ## Quick Start
 
@@ -27,6 +28,7 @@ Then open:
 - **POS UI**: http://localhost:3000
 - **Chat API**: http://localhost:3001
 - **Guard API**: http://localhost:8002
+- **OSB Cam hub** (optional): http://localhost:8099
 - **POS API**: http://localhost:8001
 - **MinIO Console**: http://localhost:9001
 
@@ -103,6 +105,14 @@ The eyes on your cash. Video analysis, anomaly detection, theft prevention.
 - **Input**: RTSP camera or video upload
 - **AI**: YOLO + VLM, learns from your feedback
 
+### Host.ia OSB Cam — Old phones as cameras (Companion)
+Turn any old Android (8+) or broken-screen phone into a networked camera. Node mode runs the camera in Chrome via ADB; pull mode accepts IP Webcam, MJPEG, snapshot and RTSP sources. One local dashboard with live tiles, motion events, snapshots, hourly recording and webhook/ntfy alerts.
+- **License**: MIT
+- **Hub**: Python 3.9+ standard library only — no cloud, no account
+- **Code**: [`apps/osbcam`](apps/osbcam)
+- **Guard bridge**: `apps/osbcam/tools/send-to-guard.py` uploads a recording to the Guard API and prints the alerts
+- **Guide (ES)**: <https://gethostia.com/movil-viejo-como-camara/>
+
 ## Development
 
 ```bash
@@ -112,6 +122,7 @@ make up
 # Individual services
 make pos      # POS only
 make guard    # Guard only
+make osbcam   # OSB Cam hub (old phones as cameras)
 make chat     # Chat only
 make hub      # Dashboard only
 
@@ -151,6 +162,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). We welcome:
 - **POS**: [AGPL-3.0](LICENSE) — Free forever, share modifications
 - **Guard**: [MIT](LICENSE) — Use freely, open-source models
 - **Chat**: [MIT](LICENSE) — Core logic open
+- **OSB Cam**: [MIT](apps/osbcam/LICENSE) — Reuse old phones as LAN cameras
 
 ## Community
 
