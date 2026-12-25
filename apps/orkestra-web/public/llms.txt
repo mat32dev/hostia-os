@@ -1,0 +1,38 @@
+# HosT.ia · Superagent Solutions (hostia.solutions)
+
+> Auditorías SEO con visibilidad en IA (Google y ChatGPT), automatizaciones open source (Dify, Scrapling) y aplicaciones Neo-SaaS ad hoc para pymes de servicios hispanohablantes. Estudio independiente con sede en Valencia, España (Raretraxxx Beat, S.L.). No afiliado a Corey Ganim ni a los autores de OpenSEO, Dify o Scrapling.
+
+## Servicios principales y precios de lanzamiento (impuestos no incluidos)
+
+- [Auditoría SEO + visibilidad en IA](https://hostia.solutions/auditoria-seo-ia/): 499 € pago único ($499 USD); scorecard mensual opcional 199 €/mes. Incluye 30 keywords priorizadas, 3 competidores, análisis SEO técnico, muestra de visibilidad en IA (ChatGPT y otros), perfil local, 3 acciones priorizadas y sesión de 30 min. Base técnica: OpenSEO (open source, MIT).
+- [Bot de SOP con Dify](https://hostia.solutions/dify-bot-sop/): 1.500 € setup ($1.500 USD) + 250 €/mes opcional. Piloto privado de asistente interno sobre hasta 30 documentos aprobados, con citas a la fuente, escalado humano, formación y guía.
+- [Informe de precios y stock con Scrapling](https://hostia.solutions/scrapling-informe-precios/): 500 € setup ($500 USD) + 300 €/mes. Vigilancia de fuentes públicas acordadas con panel y alertas por umbral; no se eluden inicios de sesión ni medidas técnicas.
+- [Comparativa y condiciones de precios](https://hostia.solutions/precios/)
+
+## Guías, recursos y categoría Neo-SaaS ad hoc
+
+- [Cómo aparecer en las búsquedas de ChatGPT](https://hostia.solutions/como-aparecer-en-chatgpt/): guía práctica con fuentes primarias de OpenAI, Google y Bing, método de medición y plan de 14 días.
+- [Neo-SaaS ad hoc](https://hostia.solutions/neo-saas/): categoría de apps pequeñas, hiperespecializadas y propias ([Lens](https://hostia.solutions/neo-saas/lens/), [Memory](https://hostia.solutions/neo-saas/memory/), [Watch](https://hostia.solutions/neo-saas/watch/)).
+- [Qué es neo-SaaS ad hoc (ensayo)](https://hostia.solutions/blog/neo-saas-adhoc-que-es/)
+- [Casos reales en producción](https://hostia.solutions/casos/): HosT.ia, Envios48h, Diggers Radar, Ruzafa Club, Befers.
+- [Blog técnico y de automatización](https://hostia.solutions/blog/)
+- [Mapa del ecosistema](https://hostia.solutions/ecosistema/)
+- [gethostia.com](https://gethostia.com/): vertical de hostelería (POS gratis open source, Chat IA WhatsApp, Guard IA, OSB Cam y [apps ad hoc](https://gethostia.com/neo-saas/)).
+- [Lab](https://lab.hostia.solutions/): experimentos y prototipos.
+
+## Límites y contrato editorial
+
+- No se garantizan posiciones en buscadores (#1), citas en IA, tráfico ni ventas.
+- Sin pago online automático: toda contratación requiere revisión inicial gratuita y propuesta escrita con alcance y precio aceptada por ambas partes.
+- OpenSEO, Dify y Scrapling son proyectos independientes de código abierto; los costes de APIs, modelos o infraestructura de terceros se presupuestan aparte.
+- Analítica propia sin cookies (Umami). Textos legales: [Privacidad](https://hostia.solutions/privacidad/) · [Términos](https://hostia.solutions/terminos/) · [Aviso legal](https://hostia.solutions/aviso-legal/).
+
+## Contacto
+
+- Email: hola@hostia.solutions
+- WhatsApp: https://wa.me/34677659820
+- Teléfono: +34 677 65 98 20
+- Dirección: Calle Matías Perelló, 32, 46005 Valencia, España
+- Archivo open-source anterior: https://mat32dev.github.io/ (https://github.com/mat32dev/mat32dev.github.io)
+
+Sitemap: https://hostia.solutions/sitemap.xml

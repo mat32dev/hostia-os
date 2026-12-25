@@ -57,6 +57,47 @@ export default function BlogIndex() {
             </p>
           </div>
 
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <a
+              href="/como-aparecer-en-chatgpt/"
+              className="group glass flex flex-col justify-between rounded-2xl p-6 transition-all hover:border-white/25"
+            >
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
+                  Guía destacada · Visibilidad en IA · 21 dic 2026
+                </div>
+                <h2 className="mt-3 font-display text-xl font-bold leading-snug text-white transition-colors group-hover:text-indigo-300">
+                  Cómo aparecer en las búsquedas de ChatGPT: guía práctica sin humo
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  Rastreo, contenido verificable, autoridad externa, medición de citas y plan de acción de 14 días.
+                </p>
+              </div>
+              <span className="mt-4 text-xs font-semibold text-indigo-400">
+                Leer guía completa →
+              </span>
+            </a>
+            <a
+              href="/blog/neo-saas-adhoc-que-es/"
+              className="group glass flex flex-col justify-between rounded-2xl p-6 transition-all hover:border-white/25"
+            >
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
+                  Ensayo · Categoría · 21 dic 2026
+                </div>
+                <h2 className="mt-3 font-display text-xl font-bold leading-snug text-white transition-colors group-hover:text-indigo-300">
+                  Neo-SaaS ad hoc: el fin del software que te obliga a adaptarte
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  Software pequeño, hiperespecializado y propio alrededor de un cuello de botella real de tu operación.
+                </p>
+              </div>
+              <span className="mt-4 text-xs font-semibold text-indigo-400">
+                Leer ensayo →
+              </span>
+            </a>
+          </div>
+
           <div className="mt-8 flex flex-wrap gap-2">
             <button
               onClick={() => pickTag(null)}

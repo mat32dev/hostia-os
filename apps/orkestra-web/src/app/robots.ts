@@ -6,6 +6,9 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://hostia.solutions/sitemap.xml',
+    sitemap: [
+      'https://hostia.solutions/sitemap.xml',
+      'https://hostia.solutions/video-sitemap.xml',
+    ],
   };
 }

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: 'Programa de Afiliados — Gana comisiones con HosT.ia',
   description:
     'Conviértete en afiliado de HosT.ia y gana hasta 20% de comisión recurrente por cada negocio que automatice con agentes de IA para WhatsApp, voz y soporte. Sin coste, sin riesgo.',
+  alternates: { canonical: 'https://hostia.solutions/afiliados/' },
   openGraph: {
     title: 'Programa de Afiliados HosT.ia — gana 20% recurrente',
     description:
@@ -54,7 +55,7 @@ export default function Afiliados() {
             {[
               { v: '20%', l: 'comisión recurrente máxima' },
               { v: '12 meses', l: 'de comisiones por cada cliente' },
-              { v: '$2K–$50K', l: 'de ticket medio de implementación' },
+              { v: '2.000€–50.000€', l: 'de ticket medio de implementación' },
             ].map((m) => (
               <div key={m.l} className="glass rounded-2xl p-8">
                 <div className="font-display text-5xl font-black gradient-text">{m.v}</div>

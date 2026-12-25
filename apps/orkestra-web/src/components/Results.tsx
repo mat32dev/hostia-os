@@ -9,12 +9,11 @@ export default function Results() {
 
       <div className="container relative">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="eyebrow">Resultados</div>
-          <h2 className="section-title">Resultados reales, medidos cada semana</h2>
+          <div className="eyebrow">Medición</div>
+          <h2 className="section-title">Medimos el flujo de trabajo, no vanity metrics</h2>
           <p className="section-subtitle mx-auto">
-            No reportamos métricas vanidosas. Cada proyecto hace un seguimiento
-            de los KPIs que mueven tu cuenta de resultados — y optimizamos frente
-            a ellos cada semana.
+            Cada proyecto define sus KPIs antes de construir y los revisa cada
+            semana. Menos métricas, pero las que importan.
           </p>
         </div>
 

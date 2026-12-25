@@ -5,11 +5,11 @@ export default function Process() {
     <section id="process" className="py-20 sm:py-28">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="eyebrow">Cómo funciona</div>
-          <h2 className="section-title">Del arranque a la producción en 30 días</h2>
+          <div className="eyebrow">Proceso</div>
+          <h2 className="section-title">De la auditoría a la medición en 30 días</h2>
           <p className="section-subtitle mx-auto">
-            Un proceso de entrega disciplinado y transparente. Siempre sabes qué
-            está ocurriendo, qué se ha probado y qué se lanza a continuación.
+            Un proceso claro: auditoría, arquitectura, construcción, pruebas y
+            mejora continua. Siempre sabes qué se está midiendo.
           </p>
         </div>
 

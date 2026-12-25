@@ -1,13 +1,19 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
-import { brand, faq } from '@/data/content';
+import { DM_Sans, Syne } from 'next/font/google';
+import { brand } from '@/data/content';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const space = Space_Grotesk({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  variable: '--font-space',
+  variable: '--font-dm-sans',
   display: 'swap',
+});
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-syne',
+  display: 'swap',
+  weight: ['400', '600', '700', '800'],
 });
 
 const jsonLd = {
@@ -16,32 +22,56 @@ const jsonLd = {
     {
       '@type': 'Organization',
       '@id': 'https://hostia.solutions/#organization',
-      name: 'HosT.ia',
-      url: 'https://hostia.solutions',
+      name: 'HosT.ia Solutions',
+      alternateName: [
+        'Superagent Solutions',
+        'hostia.solutions',
+        'HosT.ia Studio',
+      ],
+      legalName: 'Raretraxxx Beat, S.L.',
+      url: 'https://hostia.solutions/',
+      logo: 'https://hostia.solutions/assets/favicon.svg',
+      image: 'https://hostia.solutions/assets/og.png',
       email: brand.email,
+      telephone: '+34677659820',
+      description:
+        'Auditorías SEO con visibilidad en IA (ChatGPT y buscadores), bot de SOP con Dify, seguimiento de precios con Scrapling y software Neo-SaaS ad hoc para pymes de servicios.',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Calle Matías Perelló, 32',
+        addressLocality: 'Valencia',
+        postalCode: '46005',
+        addressCountry: 'ES',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Valencia' },
+        { '@type': 'AdministrativeArea', name: 'Comunitat Valenciana' },
+        { '@type': 'Country', name: 'España' },
+        { '@type': 'Place', name: 'Hispanoamérica' },
+      ],
+      sameAs: [
+        'https://gethostia.com/',
+        'https://lab.hostia.solutions/',
+        'https://mat32dev.github.io/',
+        'https://github.com/mat32dev/mat32dev.github.io',
+        'https://www.youtube.com/@hostia-solutions',
+      ],
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: '+34677659820',
-        contactType: 'ventas',
+        email: brand.email,
+        contactType: 'sales',
         areaServed: 'España y LATAM',
-        availableLanguage: ['Spanish', 'English'],
+        availableLanguage: ['es', 'en'],
       },
     },
     {
       '@type': 'WebSite',
       '@id': 'https://hostia.solutions/#website',
-      url: 'https://hostia.solutions',
-      name: 'HosT.ia — Agentes de IA autónomos para tu negocio',
+      url: 'https://hostia.solutions/',
+      name: 'HosT.ia · Superagent Solutions',
+      inLanguage: 'es-ES',
       publisher: { '@id': 'https://hostia.solutions/#organization' },
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': 'https://hostia.solutions/#faq',
-      mainEntity: faq.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
     },
   ],
 };
@@ -49,32 +79,66 @@ const jsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://hostia.solutions'),
   title: {
-    default: 'HosT.ia — Agentes de IA autónomos para tu negocio',
-    template: '%s · HosT.ia',
+    default:
+      'Auditoría SEO + visibilidad en IA para pymes | HosT.ia · Superagent Solutions',
+    template: '%s · HosT.ia Solutions',
   },
   description:
-    'HosT.ia es la primera agencia de servicios de IA totalmente autónomos. Despliega agentes de ventas, soporte, voz y WhatsApp que gestionan las operaciones de tu negocio 24/7 — en menos de 30 días.',
+    'Auditorías SEO con visibilidad en ChatGPT y automatizaciones open source para pymes de servicios. Precios claros, método medible y sin promesas de puesto uno.',
   keywords: [
-    'agentes de IA',
-    'WhatsApp Business API',
-    'agentes de voz IA',
-    'atención al cliente con IA',
-    'agencia de IA autónoma',
-    'automatización con IA para negocio',
-    'IA conversacional',
+    'auditoría SEO',
+    'auditoría SEO local',
+    'visibilidad en IA',
+    'cómo aparecer en ChatGPT',
+    'AEO',
+    'GEO',
+    'bot de SOP con Dify',
+    'chatbot interno para empresas',
+    'seguimiento de precios competencia',
+    'Scrapling',
+    'OpenSEO',
+    'Neo-SaaS ad hoc',
+    'Valencia',
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  icons: {
+    icon: '/assets/favicon.svg',
+  },
   openGraph: {
     type: 'website',
     locale: 'es_ES',
-    siteName: 'HosT.ia',
-    title: 'HosT.ia — Agentes de IA autónomos para tu negocio',
+    url: 'https://hostia.solutions/',
+    siteName: 'HosT.ia · Superagent Solutions',
+    title:
+      'Auditoría SEO + visibilidad en IA para pymes | HosT.ia · Superagent Solutions',
     description:
-      'Agentes de IA de ventas, soporte, voz y WhatsApp que gestionan las operaciones de tu negocio 24/7 — desplegados en menos de 30 días.',
+      'Auditorías SEO con visibilidad en ChatGPT y automatizaciones open source para pymes de servicios. Precios claros, método medible y sin promesas de puesto uno.',
+    images: [
+      {
+        url: 'https://hostia.solutions/assets/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'HosT.ia · Superagent Solutions. Auditorías SEO con visibilidad en IA.',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HosT.ia — Agentes de IA autónomos para tu negocio',
-    description: 'Agentes de IA de ventas, soporte, voz y WhatsApp que gestionan tu negocio 24/7.',
+    title:
+      'Auditoría SEO + visibilidad en IA para pymes | HosT.ia · Superagent Solutions',
+    description:
+      'Auditorías SEO con visibilidad en ChatGPT y automatizaciones open source para pymes de servicios. Precios claros y método medible.',
+    images: ['https://hostia.solutions/assets/og.png'],
   },
 };
 
@@ -82,7 +146,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${inter.variable} ${space.variable}`}>
+    <html lang="es" className={`${dmSans.variable} ${syne.variable}`}>
       <body className="font-sans">
         <script
           async
@@ -95,6 +159,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <WhatsAppFloat />
       </body>
     </html>
   );

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://hostia.solutions/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/540tfCP5-kU/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>WhatsApp Business AI Agent: la guía 2026 para automatizar ventas y soporte</video:title>
+      <video:description>Cómo automatizar ventas y soporte por WhatsApp con un agente de IA.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=540tfCP5-kU</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/540tfCP5-kU</video:player_loc>
+      <video:publication_date>2026-08-16T14:21:11+00:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/G0IMWhQDyEY/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Por qué tener tu propio VPS: el caso de estudio de HosT.ia</video:title>
+      <video:description>Infraestructura propia para agentes IA 24/7 por pocos euros.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=G0IMWhQDyEY</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/G0IMWhQDyEY</video:player_loc>
+      <video:publication_date>2026-08-16T14:21:09+00:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/6P0cDH6SnKc/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Recupera pagos vencidos sin llamar ni enfadar a nadie</video:title>
+      <video:description>Flujo de cobro automatizado con IA.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=6P0cDH6SnKc</video:content_loc>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/6P0cDH6SnKc</video:player_loc>
+      <video:publication_date>2026-08-16T22:09:38+00:00</video:publication_date>
+    </video:video>
+  </url>
+</urlset>

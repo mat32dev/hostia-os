@@ -30,7 +30,7 @@ export default function Hero() {
               {hero.primaryCta}
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="/#services" className="btn-secondary text-base">
+            <a href="/casos/" className="btn-secondary text-base">
               {hero.secondaryCta}
             </a>
           </div>

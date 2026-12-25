@@ -1,6 +1,9 @@
 import {
+  Bot,
   Building2,
   Car,
+  Code2,
+  Globe,
   GraduationCap,
   Landmark,
   Layers,
@@ -8,6 +11,7 @@ import {
   Phone,
   Plane,
   Receipt,
+  Search,
   Server,
   Shield,
   Signal,
@@ -15,11 +19,17 @@ import {
   Sparkles,
   Stethoscope,
   Truck,
+  Wrench,
 } from 'lucide-react';
 
 const map: Record<string, React.ComponentType<{ className?: string }>> = {
+  'bot': Bot,
   'building': Building2,
   'car': Car,
+  'code': Code2,
+  'globe': Globe,
+  'search': Search,
+  'wrench': Wrench,
   'graduation-cap': GraduationCap,
   'landmark': Landmark,
   'layers': Layers,

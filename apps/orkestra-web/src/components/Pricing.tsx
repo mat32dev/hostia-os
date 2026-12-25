@@ -7,10 +7,12 @@ export default function Pricing() {
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <div className="eyebrow">Precios</div>
-          <h2 className="section-title">Transparente. Sin sorpresas por asiento.</h2>
+          <h2 className="section-title">
+            Empieza por una auditoría. Luego construimos y optimizamos.
+          </h2>
           <p className="section-subtitle mx-auto">
-            Elige el modelo de colaboración que se adapta a tu etapa. Empieza con
-            una implementación enfocada y escala a agentes totalmente gestionados.
+            Sin paquetes inflados. Tres fases: auditoría, implementación y
+            optimización. Tú decides hasta dónde llegar.
           </p>
         </div>
 
@@ -53,17 +55,20 @@ export default function Pricing() {
                 href="/#contact"
                 className={`mt-7 block text-center ${tier.highlight ? 'btn-primary w-full' : 'btn-secondary w-full'}`}
               >
-                Solicita presupuesto
+                {tier.name.includes('Auditoría')
+                  ? 'Solicitar auditoría'
+                  : tier.highlight
+                    ? 'Hablemos del proyecto'
+                    : 'Ver soporte'}
               </a>
             </div>
           ))}
         </div>
 
         <p className="mt-8 text-center text-xs text-slate-500">
-          Todas las cifras en USD. Cada proyecto incluye el marco de calidad de 12
-          puntos: política de escalado, gestión de errores, transparencia de
-          privacidad e IA, plan de rollback, manual de operación y monitorización
-          en vivo.
+          Todas las cifras en EUR. La auditoría se descuenta si decides
+          implementar. Cada proyecto incluye política de escalado, gestión de
+          errores, plan de rollback, manual de operación y monitorización.
         </p>
       </div>
     </section>

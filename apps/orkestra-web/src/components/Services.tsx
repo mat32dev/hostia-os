@@ -1,25 +1,24 @@
 import { CheckCircle2, TrendingUp } from 'lucide-react';
 import Icon from './Icon';
-import { services } from '@/data/content';
+import { capabilities } from '@/data/content';
 
 export default function Services() {
   return (
     <section id="services" className="py-20 sm:py-28">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="eyebrow">Qué construimos</div>
+          <div className="eyebrow">Flujos de trabajo C2B / B2C</div>
           <h2 className="section-title">
-            Agentes de IA que soportan carga de trabajo real de negocio
+            Analizamos, diseñamos y medimos el flujo de trabajo completo
           </h2>
           <p className="section-subtitle mx-auto">
-            Cada agente se diseña en torno a un resultado de negocio, se entrena
-            con tus datos y se entrega con políticas de escalado, privacidad y
-            rollback explícitas.
+            Auditoría, captación, atención y operaciones. Un mismo proceso,
+            medido de punta a punta.
           </p>
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {services.map((service) => (
+          {capabilities.map((service) => (
             <div
               key={service.id}
               className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-all hover:border-indigo-400/40 hover:bg-white/[0.05]"

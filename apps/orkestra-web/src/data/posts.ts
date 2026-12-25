@@ -125,7 +125,7 @@ export const posts: Post[] = [
       {
         heading: 'Cómo lanzarlo en menos de 30 días',
         paragraphs: [
-          'Un agente de WhatsApp centrado no necesita seis meses. Una ruta de lanzamiento pragmática: mapea tus dos o tres conversaciones de mayor valor, diseña los flujos y las tareas permitidas, conecta CRM y calendario, prueba contra transcripciones reales y luego sal a producción detrás de un humano que pueda asumir el control.',
+          'Un agente de WhatsApp centrado no necesita seis meses. Una ruta de lanzamiento pragmática: mapea tus dos o tres conversaciones de mayor valor, diseña los flujos de trabajo y las tareas permitidas, conecta CRM y calendario, prueba contra transcripciones reales y luego sal a producción detrás de un humano que pueda asumir el control.',
           'HosT.ia construye exactamente estos agentes: ventas, soporte, reservas, e-commerce y cobros en WhatsApp Business, con operación gestionada 24/7 y tiempo de actividad respaldado por SLA. Entregamos agentes listos para producción en menos de 30 días.',
         ],
       },
@@ -602,14 +602,14 @@ export const posts: Post[] = [
       heading: 'Casos de uso reales: dónde tiene sentido apostar hoy',
       paragraphs: [
         'Aunque sea preview, hay escenarios donde DeepSeek Harness encaja ya. El más claro es la experimentación y el aprendizaje: si quieres entender cómo funciona un agent harness por dentro, no hay mejor opción que un código que puedes leer, modificar y debuggear. Un senior engineer que quiera construir su propio agente a medida tiene aquí el punto de partida ideal.',
-        'También encaja para automatización auxiliar: refactors de bajo riesgo, generación de tests, documentación de código, pequeños scripts repetitivos. Trabajos donde un error del agente no destruye nada y puedes revisarlo rápido. Si además quieres ahorrar en costes de inferencia, la V4 Flash te permite correr estos flujos en local o con tarifas off-peak sin sangrar el presupuesto.',
+        'También encaja para automatización auxiliar: refactors de bajo riesgo, generación de tests, documentación de código, pequeños scripts repetitivos. Trabajos donde un error del agente no destruye nada y puedes revisarlo rápido. Si además quieres ahorrar en costes de inferencia, la V4 Flash te permite correr estos flujos de trabajo en local o con tarifas off-peak sin sangrar el presupuesto.',
         'Para un equipo que exige transparencia o que maneja código propietario, el que sea auditable y autohospedable es la ventaja que ninguno de los grandes cerrados te da. No digo que vayas a migrar tu CI hoy. Digo que si el problema es control de datos y coste, este harness es la primera alternativa open-source seria con el músculo de DeepSeek detrás. Piénsalo como un laboratorio de agentes mucho más que como una herramienta establecida.'
       ]
     },
     {
       heading: 'Roadmap y hacia dónde va la apuesta de DeepSeek',
       paragraphs: [
-        'DeepSeek ha dejado claras sus cartas: un equipo hoja al cargo, una licencia MIT para no cerrar puertas, y una filosofía de diseño que prioriza la modularidad por encima del todo-en-uno. El camino natural es que el ecosistema de plugins crezca, que la experiencia se pule camino de una versión estable y que se integre mejor con los flujos reales de producción: CI/CD, agentes persistentes, monitoreo.',
+        'DeepSeek ha dejado claras sus cartas: un equipo hoja al cargo, una licencia MIT para no cerrar puertas, y una filosofía de diseño que prioriza la modularidad por encima del todo-en-uno. El camino natural es que el ecosistema de plugins crezca, que la experiencia se pule camino de una versión estable y que se integre mejor con los flujos de trabajo reales de producción: CI/CD, agentes persistentes, monitoreo.',
         'La presión competitiva va a acelerar las cosas. Con Codex y Claude Code dominando el día a día y con herramientas open-source como Aider, Cline, Goose, OpenCode, OpenHands y Pi peleando por su parte, DeepSeek tiene que convertir una promesa arquitectónica en una herramienta que la gente use. El precio de sus modelos es su mejor baza para captar devs que quieren calidad sin pagar suscripciones caras.',
         'Mi lectura: no te cases con nada hoy, pero vigila de cerca. Si el ecosistema de plugins evoluciona como el de otras apuestas open-source, en unos meses DeepSeek Harness puede pasar de curiosidad a pieza central del stack de agente de mucha gente. Ahora mismo el movimiento correcto es probarlo, contribuir si puedes, y tenerlo en el radar para cuando quieras montar una infraestructura de agentes propia en vez de alquilar la de otro.'
       ]
@@ -1190,7 +1190,7 @@ export const posts: Post[] = [
         rows: [
           ['Modelos', 'El proveedor de LLM y los parámetros de la llamada.', 'Cambia de modelo sin tocar tools ni UI.'],
           ['Tools', 'Llamadas concretas que ejecuta el agente.', 'Enciende o apaga capacidades por tarea.'],
-          ['Skills', 'Conocimiento y flujos de dominio reutilizables.', 'Añades un skillset sin tocar el motor.'],
+          ['Skills', 'Conocimiento y flujos de trabajo de dominio reutilizables.', 'Añades un skillset sin tocar el motor.'],
           ['Sessions', 'Estado y memoria de cada conversación.', 'Conservas o reseteas contexto aislado.'],
           ['Sandboxes', 'Entorno aislado donde corre el código.', 'Ejecutas sin manchar el huésped.'],
           ['Filesystem', 'Archivos y árbol de trabajo.', 'Cambias el almacén o los permisos que miras.'],
@@ -1788,14 +1788,14 @@ export const posts: Post[] = [
       heading: 'Aider, Cline, Goose, OpenCode, OpenHands y Pi: la familia open source',
       paragraphs: [
         'Aunque Claude Code y Codex concentran el foco, la familia open source es el terreno donde el DeepSeek Harness entra a competir. Aider es uno de los veteranos de agente en terminal: se integra directo con git y su flujo de "editar + commit + iterar" es simple y funciona en sesiones rápidas. Cline, por su parte, vive como extensión en el editor, pone la barra de coste por token al frente y te muestra cuánto gasta la sesión en tiempo real.',
-        'Goose se apoya en un entorno aislado por defecto para ejecutar con modelos propios; OpenCode monta el agente sobre tu forma de trabajar, con sesiones y flujos pull frente a push; OpenHands se despliega como plataforma completa de desarrollo accesible desde el navegador, ideal para la nube; y Pi apuesta por la simplicidad: tareas cortas y mínima curva de configuración.',
+        'Goose se apoya en un entorno aislado por defecto para ejecutar con modelos propios; OpenCode monta el agente sobre tu forma de trabajar, con sesiones y flujos de trabajo pull frente a push; OpenHands se despliega como plataforma completa de desarrollo accesible desde el navegador, ideal para la nube; y Pi apuesta por la simplicidad: tareas cortas y mínima curva de configuración.',
         'La diferencia frente al DeepSeek Harness está en la filosofía. La mayoría de esta familia nace resolviendo un caso concreto (git, editor, sandbox, agente de flujo), mientras DeepSeek Harness define la arquitectura para que cada una de esas piezas sea un plugin intercambiable dentro de un sistema mayor. Si no quieres que el harness te imponga ni el modelo ni la tool, el "Everything is a plugin" es, de momento, el salto que los demás no dan aún en ese grado.',
       ],
       bullets: [
         'Aider: agente en terminal integrado con git, flujo commit/pull.',
         'Cline: extensión de editor con tracking de coste por token en vivo.',
         'Goose: aislamiento y modelos locales/propios.',
-        'OpenCode: sesiones por proyecto y flujos de revisión tipo pull.',
+        'OpenCode: sesiones por proyecto y flujos de trabajo de revisión tipo pull.',
         'OpenHands: plataforma de desarrollo completa desde el navegador.',
         'Pi: minimalismo y entrada rápida con configuración mínima.',
       ],
@@ -2304,7 +2304,7 @@ export const posts: Post[] = [
       heading: 'Cuándo SÍ vale la pena: privacidad, batch y factura API constante',
       paragraphs: [
         'El caso de privacidad es el más sólido. Si tratas datos médicos, legales, de clientes de un negocio que no debe salir de tu infraestructura, o código propio sensible que por contrato no puede tocar servidores de terceros, la única forma de mantener el control real es que el modelo y los datos no se separen de tu red. La API, por muy buena que sea, no cierra ese caso por diseño.',
-        'El segundo es el batch sostenido. Si tienes flujos que producen miles de llamadas diarias, estables y predecibles, la amortización de la máquina empieza a ganar contra pagar por token una y otra vez. Cuanto más cercano a uso constante sea tu patrón, más sentido tiene montar el hardware: el coste marginal de una llamada más tiende a cero.',
+        'El segundo es el batch sostenido. Si tienes flujos de trabajo que producen miles de llamadas diarias, estables y predecibles, la amortización de la máquina empieza a ganar contra pagar por token una y otra vez. Cuanto más cercano a uso constante sea tu patrón, más sentido tiene montar el hardware: el coste marginal de una llamada más tiende a cero.',
         'El tercero es la dependencia del proveedor. Si tu producto vive de una API y esa API sube precios (pasó con varios modelos en 2025-2026) o cambia sus reglas de uso con aviso corto, local te desacopla del riesgo. Cuando la API ya es un coste fijo de tu factura mensual, recuperar esos tokens con una máquina propia se vuelve un alivio financiero real. Es el perfil de negocio que más ama el self-hosting.'
       ]
     },
